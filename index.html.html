@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shahid Naz Studio</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #000000, #1a1a1a);
+  color: gold;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #111;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+.logo {
+  font-size: 2rem;
+}
+
+.studio-name {
+  font-size:3.5rem;
+  font-weight: bold;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(90deg, #af9211, #b8860b);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 2px 10px rgba(231, 171, 18, 0.5);
+  }
+  nav div {
+    position: relative;
+    cursor: pointer;
+  }
+  nav div:hover {
+    color: #ffffff;
+  }
+  .info {
+    display: none;
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background: #222;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: normal;
+    font-size: 14px;
+    white-space: nowrap;
+    box-shadow: 0 0 5px #b8860baa;
+    z-index: 100;
+  }
+  .info.show {
+    display: block;
+  }
+.hero {
+  text-align: center;
+  margin: 50px 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.grid-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 40px;
+}
+
+.grid-box {
+  background-color: #222;
+  border: 2px solid gold;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  perspective: 1000px;
+  box-shadow: 0 5px 10px rgba(255, 215, 0, 0.3);
+}
+
+.grid-box:hover {
+  transform: translateY(-10px) rotateX(10deg);
+  box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+}
+
+.inner-boxes {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.inner-box {
+  background-color: #444;
+  border: 2px solid gold;
+  border-radius: 8px;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  user-select: none;
+}
+
+.inner-box:hover {
+  background-color: gold;
+  color: black;
+  transform: scale(1.1);
+}
+
+.inner-box.selected {
+  background-color: gold;
+  color: black;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+#selected-items-section {
+  position: fixed;
+  right: 10px;
+  top: 200px;
+  width: 250px;
+  background: #111;
+  border: 2px solid gold;
+  border-radius: 10px;
+  padding: 15px;
+  color: gold;
+  font-family: 'Segoe UI', sans-serif;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 0 10px gold;
+  z-index: 1000;
+}
+
+#selected-items-section h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+#selected-items-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+#selected-items-list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid gold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#selected-items-list li:hover {
+  background-color: gold;
+  color: black;
+}
+
+  </style>
+</head>
+<body>
+    
+  <header>
+    <div class="logo">
+               <img src="data:image/png;base64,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" alt="Shahid Naz Studio Logo" />
+    </div>
+    <div class="studio-name">Shahid Naz Studio</div>
+    <nav>
+  <div id="home">Home</div>
+  
+  <div id="services">
+    Services
+    <div class="info" id="services-info">24 hours</div>
+  </div>
+  
+  <div id="contact">
+    Contact
+    <div class="info" id="contact-info">0301-7681806</div>
+  </div>
+</nav>
+  </header>
+
+  <section class="hero">
+    <h1>Capturing Your Moments</h1>
+    <p>Professional photo & video studio with creative editing and prints</p>
+  </section>
+
+  <section class="grid-section">
+    <div class="grid-box" data-title="Video">
+      Video
+      <div class="inner-boxes hidden">
+        <div class="inner-box">HD Movie</div>
+        <div class="inner-box">Full HD</div>
+        <div class="inner-box">4K Movie</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Photo">
+      Photo
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Wedding </div>
+        <div class="inner-box">Birthday</div>
+        <div class="inner-box">Event</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Drone">
+      Drone
+      <div class="inner-boxes hidden">
+        <div class="inner-box">1 DAY</div>
+        <div class="inner-box">2 DAY</div>
+        <div class="inner-box">3 DAY</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Mug Print">
+      Mug Print
+      <div class="inner-boxes hidden">
+        <div class="inner-box">White Mug</div>
+        <div class="inner-box">Colour Mug</div>
+        <div class="inner-box">Magic Mug</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Shirt Print">
+      Shirt Print
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Name print</div>
+        <div class="inner-box">Photo print</div>
+        <div class="inner-box">Both print</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Frame">
+      Frame
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Simple frame</div>
+        <div class="inner-box">multi-colour</div>
+        <div class="inner-box">Plastic frame</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Empty1">
+      Empty
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Option 1</div>
+        <div class="inner-box">Option 2</div>
+        <div class="inner-box">Option 3</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Empty2">
+      Empty
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Option 1</div>
+        <div class="inner-box">Option 2</div>
+        <div class="inner-box">Option 3</div>
+      </div>
+    </div>
+
+    <div class="grid-box" data-title="Empty3">
+      Empty
+      <div class="inner-boxes hidden">
+        <div class="inner-box">Option 1</div>
+        <div class="inner-box">Option 2</div>
+        <div class="inner-box">Option 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected items side panel -->
+  <section id="selected-items-section">
+    <h2>Selected Items</h2>
+    <ul id="selected-items-list"></ul>
+  </section>
+  
+
+  <script>
+    const gridBoxes = document.querySelectorAll(".grid-box");
+const selectedItemsList = document.getElementById("selected-items-list");
+let selectedItems = new Set();
+
+// Loop all grid boxes and add click listener for toggling inner boxes
+gridBoxes.forEach((box) => {
+  const innerBoxes = box.querySelector(".inner-boxes");
+
+  box.addEventListener("click", (e) => {
+    // Prevent toggle if clicking inner box
+    if (e.target.classList.contains("inner-box")) return;
+
+    if (innerBoxes) {
+      if (innerBoxes.classList.contains("hidden")) {
+        // Hide all other inner boxes first
+        document.querySelectorAll(".inner-boxes").forEach((ib) => {
+          ib.classList.add("hidden");
+        });
+        innerBoxes.classList.remove("hidden");
+      } else {
+        innerBoxes.classList.add("hidden");
+      }
+    }
+  });
+
+  // Inner boxes click for selection
+  if (innerBoxes) {
+    innerBoxes.querySelectorAll(".inner-box").forEach((innerBox) => {
+      innerBox.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        const boxTitle = box.getAttribute("data-title");
+        const itemName = innerBox.textContent.trim();
+        const combinedName = `${boxTitle}: ${itemName}`;
+
+        if (selectedItems.has(combinedName)) {
+          // Deselect
+          selectedItems.delete(combinedName);
+          innerBox.classList.remove("selected");
+          removeSelectedItemFromList(combinedName);
+        } else {
+          // Select
+          selectedItems.add(combinedName);
+          innerBox.classList.add("selected");
+          addSelectedItemToList(combinedName);
+        }
+      });
+    });
+  }
+});
+
+function addSelectedItemToList(item) {
+  const li = document.createElement("li");
+  li.textContent = item;
+  li.addEventListener("click", () => {
+    selectedItems.delete(item);
+    li.remove();
+
+    // Also remove highlight from inner box
+    gridBoxes.forEach((box) => {
+      const innerBoxes = box.querySelectorAll(".inner-box");
+      innerBoxes.forEach((ib) => {
+        if (`${box.getAttribute("data-title")}: ${ib.textContent.trim()}` === item) {
+          ib.classList.remove("selected");
+        }
+      });
+    });
+  });
+  selectedItemsList.appendChild(li);
+}
+
+function removeSelectedItemFromList(item) {
+  [...selectedItemsList.children].forEach((li) => {
+    if (li.textContent === item) {
+      li.remove();
+    }
+  });
+ 
+}
+
+  </script>
+  <script>
+  // Toggle function for showing/hiding info box
+  function toggleInfo(id) {
+    const info = document.getElementById(id);
+    info.classList.toggle('show');
+  }
+
+  document.getElementById('services').addEventListener('click', () => {
+    toggleInfo('services-info');
+    // Hide contact info if open
+    document.getElementById('contact-info').classList.remove('show');
+  });
+
+  document.getElementById('contact').addEventListener('click', () => {
+    toggleInfo('contact-info');
+    // Hide services info if open
+    document.getElementById('services-info').classList.remove('show');
+  });
+
+  // Optional: Click outside to close info boxes
+  document.addEventListener('click', (e) => {
+    if (!document.getElementById('services').contains(e.target)) {
+      document.getElementById('services-info').classList.remove('show');
+    }
+    if (!document.getElementById('contact').contains(e.target)) {
+      document.getElementById('contact-info').classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
